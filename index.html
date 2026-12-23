@@ -1243,5 +1243,34 @@ body.itech-christmas #itechFestiveCorner{color:#c62828}
 })();
 </script>
 
+
+<!-- iTech Santa Claus greeting animation: additive overlay; original logo and site models remain untouched -->
+<style id="itech-santa-animation">
+#itechSantaJourney{display:none;position:fixed;left:0;bottom:14px;z-index:10001;width:100%;height:118px;overflow:hidden;pointer-events:none}
+body.itech-christmas #itechSantaJourney{display:block}
+#itechSantaMover{position:absolute;left:-170px;bottom:0;display:flex;align-items:flex-end;gap:10px;white-space:nowrap;animation:itechSantaWalk 19s linear infinite;will-change:transform}
+#itechSantaFigure{font-size:clamp(54px,7vw,78px);line-height:1;filter:drop-shadow(0 5px 5px rgba(11,33,66,.22));transform-origin:bottom center;animation:itechSantaBounce .42s ease-in-out infinite alternate}
+#itechSantaSleigh{font-size:clamp(35px,4vw,48px);line-height:1;filter:drop-shadow(0 4px 4px rgba(11,33,66,.16));animation:itechSleighBob .8s ease-in-out infinite alternate}
+#itechSantaMessage{position:absolute;left:50%;bottom:91px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(110deg,#b91c1c,#176b38);color:#fff;font-size:clamp(12px,1.4vw,15px);font-weight:800;letter-spacing:.01em;text-align:center;box-shadow:0 8px 24px rgba(11,33,66,.2);animation:itechSantaWish 19s linear infinite;opacity:0}
+#itechSantaMessage:after{content:"";position:absolute;left:50%;bottom:-7px;width:13px;height:13px;background:#176b38;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@keyframes itechSantaWalk{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 190px))}}
+@keyframes itechSantaBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes itechSleighBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(4deg)}}
+@keyframes itechSantaWish{0%,9%,83%,100%{opacity:0}14%,75%{opacity:1}}
+@media(max-width:600px){#itechSantaJourney{height:94px;bottom:8px}#itechSantaMover{bottom:0}#itechSantaMessage{bottom:75px;width:max-content;max-width:90vw;padding:8px 12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#itechSantaMover,#itechSantaFigure,#itechSantaSleigh,#itechSantaMessage{animation:none!important}#itechSantaMover{left:auto;right:12px;transform:none}#itechSantaMessage{opacity:1;left:auto;right:8px;bottom:80px;transform:none}}
+</style>
+<div id="itechSantaJourney" aria-hidden="true">
+  <div id="itechSantaMessage">🎄 Merry Christmas! iTech IT Solutions wishes you joy & happiness! 🎁</div>
+  <div id="itechSantaMover"><span id="itechSantaFigure">🎅</span><span id="itechSantaSleigh">🛷</span></div>
+</div>
+<script id="itech-santa-controller">
+(function(){
+  if(!document.body.classList.contains('itech-christmas')) return;
+  const journey=document.getElementById('itechSantaJourney');
+  if(journey) journey.style.display='block';
+})();
+</script>
+
 </body>
 </html>

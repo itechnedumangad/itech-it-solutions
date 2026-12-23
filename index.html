@@ -738,8 +738,42 @@ body{
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/itech-redesign.css">
 <script src="js/itech-redesign.js"></script>
+
+<!-- iTech Seasonal Experience: visual-only layer; original site components remain intact -->
+<style id="itech-seasonal-style">
+#itechSeasonalTop{display:none;position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 32px));margin:18px auto 26px;padding:25px clamp(18px,4vw,48px);border-radius:24px;text-align:center;color:#fff;box-shadow:0 18px 45px rgba(11,33,66,.16)}
+#itechSeasonalTop h2{margin:0 0 7px;color:#fff;font-size:clamp(23px,3.3vw,38px);letter-spacing:.02em}
+#itechSeasonalTop p{margin:0;color:rgba(255,255,255,.9);font-size:clamp(13px,1.5vw,16px)}
+#itechSeasonalTop .season-kicker{display:inline-block;margin-bottom:8px;padding:5px 12px;border:1px solid rgba(255,255,255,.35);border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+body.itech-xmas #itechSeasonalTop{display:block;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.2),transparent 24%),radial-gradient(circle at 88% 80%,rgba(255,213,105,.22),transparent 25%),linear-gradient(115deg,#092f28,#12623f 52%,#8c1f32)}
+body.itech-ny #itechSeasonalTop{display:block;background:radial-gradient(circle at 15% 20%,rgba(255,202,90,.22),transparent 24%),radial-gradient(circle at 85% 70%,rgba(255,255,255,.17),transparent 28%),linear-gradient(115deg,#071a38,#183b75 55%,#43275f)}
+#itechSeasonalTop:before,#itechSeasonalTop:after{content:"✦";position:absolute;color:#ffe5a3;font-size:clamp(35px,6vw,70px);opacity:.85;animation:seasonTwinkle 2.4s ease-in-out infinite alternate}
+#itechSeasonalTop:before{left:5%;top:12%}#itechSeasonalTop:after{right:6%;bottom:5%;animation-delay:1s}
+#itechSeasonalTop .season-trees{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:end;padding:0 12px;font-size:clamp(27px,4vw,48px);opacity:.9;pointer-events:none}
+#itechSeasonalTop .season-trees span{filter:drop-shadow(0 4px 4px rgba(0,0,0,.2));animation:treeSway 3.5s ease-in-out infinite alternate}
+#itechSeasonalTop .season-trees span:nth-child(2){animation-delay:.8s}#itechSeasonalTop .season-trees span:nth-child(3){animation-delay:1.4s}
+#itechSeasonalGarland{display:none;position:absolute;z-index:20;left:0;right:0;top:0;height:13px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 28px,rgba(10,75,45,.7) 29px 32px,transparent 33px 58px)}
+#itechSeasonalGarland:before{content:"";position:absolute;left:0;right:0;top:7px;height:8px;background:radial-gradient(circle,#ffdc76 0 3px,transparent 4px) 0 0/42px 10px;filter:drop-shadow(0 0 5px #ffd66e)}
+body.itech-xmas #itechSeasonalGarland{display:block}
+#itechSeasonalFx{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:hidden}
+.itech-flake{position:absolute;top:-24px;color:#fff;text-shadow:0 0 8px #8dcfff;opacity:.78;animation:itechFall linear forwards}
+.itech-firework{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe29a;box-shadow:0 0 0 0 rgba(255,226,154,.8);animation:itechBurst 1.8s ease-out infinite}
+body.itech-xmas .site-header{border-bottom:2px solid rgba(22,128,73,.18)}
+body.itech-xmas .home-section:nth-of-type(even){background-image:linear-gradient(110deg,rgba(18,111,64,.035),rgba(255,255,255,0),rgba(190,35,45,.025))}
+body.itech-xmas .service-card:before{background:linear-gradient(90deg,#16834a,#d52d3c,#e8b84d)}
+body.itech-ny .home-section:nth-of-type(even){background-image:radial-gradient(circle at 90% 15%,rgba(241,184,75,.07),transparent 30%)}
+body.itech-ny .service-card:before{background:linear-gradient(90deg,#d5a640,#fff0b5,#4e78bf)}
+@keyframes itechFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@keyframes seasonTwinkle{from{transform:scale(.8) rotate(0);opacity:.55}to{transform:scale(1.12) rotate(18deg);opacity:1}}
+@keyframes treeSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes itechBurst{0%{transform:scale(.2);opacity:0;box-shadow:0 0 0 0 rgba(255,226,154,.65)}35%{opacity:1}100%{transform:scale(1);opacity:0;box-shadow:0 0 0 42px rgba(255,226,154,0)}}
+@media(max-width:600px){#itechSeasonalTop{width:calc(100% - 20px);margin:12px auto 18px;padding:22px 15px 38px}#itechSeasonalTop .season-trees{font-size:25px}#itechSeasonalTop:before{left:3%;top:4%}#itechSeasonalTop:after{right:3%;bottom:1%}}
+@media(prefers-reduced-motion:reduce){.itech-flake,.itech-firework,#itechSeasonalTop:before,#itechSeasonalTop:after,#itechSeasonalTop .season-trees span{animation:none!important}}
+</style>
+
 </head>
 <body>
+<div id="itechSeasonalGarland" aria-hidden="true"></div><div id="itechSeasonalFx" aria-hidden="true"></div>
 <header class="site-header">
 <div class="nav-wrap">
 <a aria-label="Home" class="brand" href="index.html">
@@ -844,6 +878,8 @@ body{
 </div>
 </div>
 </section>
+
+<div id="itechSeasonalTop" aria-live="polite"><span class="season-kicker" id="itechSeasonKicker">Seasonal greetings</span><h2 id="itechSeasonTitle">Merry Christmas</h2><p id="itechSeasonText">Warm wishes from iTech IT Solutions</p><div class="season-trees" aria-hidden="true"><span>🎄</span><span>🎄</span><span>🎁</span></div></div>
 <section aria-label="Offers" class="live-offers-image-only" id="liveOffersSection" style="display:none">
 <div class="offer-image-slider">
 <button aria-label="Previous offer" class="offer-arrow offer-prev" id="offerPrev" type="button">‹</button>
@@ -1171,104 +1207,26 @@ body{
 </script>
 <script src="js/special-wishes.js"></script>
 
-<!-- iTech Festive Season Theme: additive only; existing logo, hero models, sections and scripts remain unchanged -->
-<style id="itech-festive-theme">
-#itechFestiveGreeting{display:none;position:relative;z-index:8;width:fit-content;max-width:100%;margin:0 0 18px;padding:9px 16px;border-radius:999px;font-weight:800;letter-spacing:.02em;font-size:clamp(12px,1.4vw,15px);box-shadow:0 8px 22px rgba(11,33,66,.12)}
-body.itech-christmas #itechFestiveGreeting{display:inline-flex;align-items:center;gap:8px;color:#fff;background:linear-gradient(100deg,#b91c1c,#15803d)}
-body.itech-newyear #itechFestiveGreeting{display:inline-flex;align-items:center;gap:8px;color:#10284b;background:linear-gradient(100deg,#ffe7a3,#fff8df);border:1px solid #e9b949}
-#itechFestiveGreeting .festive-spark{animation:itechSpark 1.8s ease-in-out infinite alternate}
-#itechFestiveBanner{display:none;position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 32px));margin:4px auto 28px;padding:25px 18px;text-align:center;border-radius:20px;color:#fff;box-shadow:0 16px 38px rgba(11,33,66,.18)}
-body.itech-christmas #itechFestiveBanner{display:block;background:radial-gradient(circle at 12% 50%,rgba(255,255,255,.18),transparent 22%),linear-gradient(105deg,#0b2142,#14532d,#0b2142)}
-body.itech-newyear #itechFestiveBanner{display:block;background:radial-gradient(circle at 15% 50%,rgba(255,206,99,.35),transparent 22%),linear-gradient(105deg,#071b3b,#173d78,#071b3b)}
-#itechFestiveBanner:before,#itechFestiveBanner:after{content:'✦  ✧  ✦  ✧  ✦';position:absolute;top:10px;color:#ffd477;letter-spacing:15px;opacity:.8;animation:itechTwinkle 2.5s ease-in-out infinite alternate;pointer-events:none}
-#itechFestiveBanner:before{left:12px}#itechFestiveBanner:after{right:12px}
-#itechFestiveBanner h2{position:relative;margin:0 0 7px;color:#fff;font-size:clamp(22px,4vw,38px);letter-spacing:.035em}
-#itechFestiveBanner p{position:relative;margin:0;color:rgba(255,255,255,.9);font-size:clamp(12px,1.6vw,16px)}
-#itechSnowLayer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden;display:none}
-body.itech-christmas #itechSnowLayer{display:block}
-.itech-snowflake{position:absolute;top:-24px;color:#d9f2ff;text-shadow:0 0 7px rgba(255,255,255,.9);opacity:.85;animation:itechSnowFall linear infinite;will-change:transform}
-#itechFestiveCorner{position:fixed;top:82px;right:14px;z-index:20;pointer-events:none;font-size:28px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.15));display:none}
-body.itech-christmas #itechFestiveCorner,body.itech-newyear #itechFestiveCorner{display:block}
-body.itech-newyear #itechFestiveCorner{color:#ffd477}
-body.itech-christmas #itechFestiveCorner{color:#c62828}
-@keyframes itechSnowFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
-@keyframes itechSpark{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
-@keyframes itechTwinkle{from{opacity:.35}to{opacity:1}}
-@media(max-width:767px){#itechFestiveGreeting{margin:0 auto 15px}#itechFestiveBanner{width:calc(100% - 20px);padding:22px 12px;margin-bottom:20px}#itechFestiveCorner{top:72px;right:8px;font-size:22px}}
-@media(prefers-reduced-motion:reduce){.itech-snowflake,#itechFestiveGreeting .festive-spark,#itechFestiveBanner:before,#itechFestiveBanner:after{animation:none!important}}
-</style>
-<div id="itechSnowLayer" aria-hidden="true"></div>
-<div id="itechFestiveCorner" aria-hidden="true">✦</div>
-<script id="itech-festive-controller">
-(function(){
-  const now=new Date();
-  const month=now.getMonth();
-  const day=now.getDate();
-  let season='';
-  if(month===11 && day>=1 && day<=25) season='christmas';
-  else if((month===11 && day>=26) || (month===0 && day<=1)) season='newyear';
-  if(!season) return;
-  document.body.classList.add('itech-'+season);
-  const hero=document.querySelector('.hero-content');
-  if(hero){
-    const greeting=document.createElement('div');
-    greeting.id='itechFestiveGreeting';
-    greeting.innerHTML=season==='christmas' ? '<span>🎄</span> MERRY CHRISTMAS <span class="festive-spark">✦</span> SEASON’S GREETINGS' : '<span>✨</span> HAPPY NEW YEAR 2027 <span class="festive-spark">✦</span>';
-    hero.insertBefore(greeting,hero.firstChild);
-  }
-  const banner=document.createElement('section');
-  banner.id='itechFestiveBanner';
-  banner.setAttribute('aria-label','Festive greeting');
-  banner.innerHTML=season==='christmas' ? '<h2>🎄 Merry Christmas 🎄</h2><p>Wishing you joy, peace and happiness from iTech IT Solutions.</p>' : '<h2>✨ HAPPY NEW YEAR 2027 ✨</h2><p>Thank you for being part of the iTech journey. Wishing you a wonderful year ahead!</p>';
-  const quick=document.querySelector('.quick-enquiry');
-  const quickSection=quick ? quick.closest('section') : null;
-  if(quickSection) quickSection.parentNode.insertBefore(banner,quickSection);
-  if(season==='christmas'){
-    const layer=document.getElementById('itechSnowLayer');
-    if(layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const symbols=['❄','❅','❆'];
-      for(let i=0;i<32;i++){
-        const flake=document.createElement('span');
-        flake.className='itech-snowflake';
-        flake.textContent=symbols[i%symbols.length];
-        flake.style.left=(Math.random()*100)+'%';
-        flake.style.fontSize=(9+Math.random()*13)+'px';
-        flake.style.animationDuration=(9+Math.random()*13)+'s';
-        flake.style.animationDelay=(-Math.random()*18)+'s';
-        flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
-        layer.appendChild(flake);
-      }
-    }
-  }
-})();
-</script>
-
-
-<!-- iTech Santa Claus greeting animation: additive overlay; original logo and site models remain untouched -->
-<style id="itech-santa-animation">
-#itechSantaJourney{display:none;position:fixed;left:0;bottom:14px;z-index:10001;width:100%;height:118px;overflow:hidden;pointer-events:none}
-body.itech-christmas #itechSantaJourney{display:block}
-#itechSantaMover{position:absolute;left:-170px;bottom:0;display:flex;align-items:flex-end;gap:10px;white-space:nowrap;animation:itechSantaWalk 19s linear infinite;will-change:transform}
-#itechSantaFigure{font-size:clamp(54px,7vw,78px);line-height:1;filter:drop-shadow(0 5px 5px rgba(11,33,66,.22));transform-origin:bottom center;animation:itechSantaBounce .42s ease-in-out infinite alternate}
-#itechSantaSleigh{font-size:clamp(35px,4vw,48px);line-height:1;filter:drop-shadow(0 4px 4px rgba(11,33,66,.16));animation:itechSleighBob .8s ease-in-out infinite alternate}
-#itechSantaMessage{position:absolute;left:50%;bottom:91px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(110deg,#b91c1c,#176b38);color:#fff;font-size:clamp(12px,1.4vw,15px);font-weight:800;letter-spacing:.01em;text-align:center;box-shadow:0 8px 24px rgba(11,33,66,.2);animation:itechSantaWish 19s linear infinite;opacity:0}
-#itechSantaMessage:after{content:"";position:absolute;left:50%;bottom:-7px;width:13px;height:13px;background:#176b38;transform:translateX(-50%) rotate(45deg);border-radius:2px}
-@keyframes itechSantaWalk{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 190px))}}
-@keyframes itechSantaBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
-@keyframes itechSleighBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(4deg)}}
-@keyframes itechSantaWish{0%,9%,83%,100%{opacity:0}14%,75%{opacity:1}}
-@media(max-width:600px){#itechSantaJourney{height:94px;bottom:8px}#itechSantaMover{bottom:0}#itechSantaMessage{bottom:75px;width:max-content;max-width:90vw;padding:8px 12px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){#itechSantaMover,#itechSantaFigure,#itechSantaSleigh,#itechSantaMessage{animation:none!important}#itechSantaMover{left:auto;right:12px;transform:none}#itechSantaMessage{opacity:1;left:auto;right:8px;bottom:80px;transform:none}}
-</style>
-<div id="itechSantaJourney" aria-hidden="true">
-  <div id="itechSantaMessage">🎄 Merry Christmas! iTech IT Solutions wishes you joy & happiness! 🎁</div>
-  <div id="itechSantaMover"><span id="itechSantaFigure">🎅</span><span id="itechSantaSleigh">🛷</span></div>
-</div>
-<script id="itech-santa-controller">
-(function(){
-  if(!document.body.classList.contains('itech-christmas')) return;
-  const journey=document.getElementById('itechSantaJourney');
-  if(journey) journey.style.display='block';
+<script id="itech-seasonal-controller">
+(()=>{
+ const now=new Date(),m=now.getMonth(),d=now.getDate();
+ let season='';
+ if(m===11 && d<=25) season='xmas';
+ else if((m===11 && d>=26)||(m===0 && d<=1)) season='ny';
+ if(!season) return;
+ document.body.classList.add(season==='xmas'?'itech-xmas':'itech-ny');
+ const title=document.getElementById('itechSeasonTitle'),text=document.getElementById('itechSeasonText'),kicker=document.getElementById('itechSeasonKicker');
+ if(season==='xmas'){
+  kicker.textContent='Season’s Greetings';title.textContent='Merry Christmas';text.textContent='Wishing you peace, joy and happiness — from iTech IT Solutions.';
+ }else{
+  kicker.textContent='A New Beginning';title.textContent='Happy New Year 2027';text.textContent='Thank you for being part of our journey. Wishing you success and happiness!';
+ }
+ const fx=document.getElementById('itechSeasonalFx');
+ if(season==='xmas'){
+  for(let i=0;i<34;i++){const f=document.createElement('i');f.className='itech-flake';f.textContent=['❄','✦','❅'][i%3];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(9+Math.random()*13)+'px';f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');fx.appendChild(f)}
+ }else{
+  for(let i=0;i<9;i++){const f=document.createElement('i');f.className='itech-firework';f.style.left=(8+Math.random()*84)+'%';f.style.top=(8+Math.random()*65)+'%';f.style.animationDelay=(Math.random()*2)+'s';fx.appendChild(f)}
+ }
 })();
 </script>
 

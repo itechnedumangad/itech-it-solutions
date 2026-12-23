@@ -1170,5 +1170,78 @@ body{
 })();
 </script>
 <script src="js/special-wishes.js"></script>
+
+<!-- iTech Festive Season Theme: additive only; existing logo, hero models, sections and scripts remain unchanged -->
+<style id="itech-festive-theme">
+#itechFestiveGreeting{display:none;position:relative;z-index:8;width:fit-content;max-width:100%;margin:0 0 18px;padding:9px 16px;border-radius:999px;font-weight:800;letter-spacing:.02em;font-size:clamp(12px,1.4vw,15px);box-shadow:0 8px 22px rgba(11,33,66,.12)}
+body.itech-christmas #itechFestiveGreeting{display:inline-flex;align-items:center;gap:8px;color:#fff;background:linear-gradient(100deg,#b91c1c,#15803d)}
+body.itech-newyear #itechFestiveGreeting{display:inline-flex;align-items:center;gap:8px;color:#10284b;background:linear-gradient(100deg,#ffe7a3,#fff8df);border:1px solid #e9b949}
+#itechFestiveGreeting .festive-spark{animation:itechSpark 1.8s ease-in-out infinite alternate}
+#itechFestiveBanner{display:none;position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 32px));margin:4px auto 28px;padding:25px 18px;text-align:center;border-radius:20px;color:#fff;box-shadow:0 16px 38px rgba(11,33,66,.18)}
+body.itech-christmas #itechFestiveBanner{display:block;background:radial-gradient(circle at 12% 50%,rgba(255,255,255,.18),transparent 22%),linear-gradient(105deg,#0b2142,#14532d,#0b2142)}
+body.itech-newyear #itechFestiveBanner{display:block;background:radial-gradient(circle at 15% 50%,rgba(255,206,99,.35),transparent 22%),linear-gradient(105deg,#071b3b,#173d78,#071b3b)}
+#itechFestiveBanner:before,#itechFestiveBanner:after{content:'✦  ✧  ✦  ✧  ✦';position:absolute;top:10px;color:#ffd477;letter-spacing:15px;opacity:.8;animation:itechTwinkle 2.5s ease-in-out infinite alternate;pointer-events:none}
+#itechFestiveBanner:before{left:12px}#itechFestiveBanner:after{right:12px}
+#itechFestiveBanner h2{position:relative;margin:0 0 7px;color:#fff;font-size:clamp(22px,4vw,38px);letter-spacing:.035em}
+#itechFestiveBanner p{position:relative;margin:0;color:rgba(255,255,255,.9);font-size:clamp(12px,1.6vw,16px)}
+#itechSnowLayer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden;display:none}
+body.itech-christmas #itechSnowLayer{display:block}
+.itech-snowflake{position:absolute;top:-24px;color:#d9f2ff;text-shadow:0 0 7px rgba(255,255,255,.9);opacity:.85;animation:itechSnowFall linear infinite;will-change:transform}
+#itechFestiveCorner{position:fixed;top:82px;right:14px;z-index:20;pointer-events:none;font-size:28px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.15));display:none}
+body.itech-christmas #itechFestiveCorner,body.itech-newyear #itechFestiveCorner{display:block}
+body.itech-newyear #itechFestiveCorner{color:#ffd477}
+body.itech-christmas #itechFestiveCorner{color:#c62828}
+@keyframes itechSnowFall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@keyframes itechSpark{from{opacity:.55;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@keyframes itechTwinkle{from{opacity:.35}to{opacity:1}}
+@media(max-width:767px){#itechFestiveGreeting{margin:0 auto 15px}#itechFestiveBanner{width:calc(100% - 20px);padding:22px 12px;margin-bottom:20px}#itechFestiveCorner{top:72px;right:8px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){.itech-snowflake,#itechFestiveGreeting .festive-spark,#itechFestiveBanner:before,#itechFestiveBanner:after{animation:none!important}}
+</style>
+<div id="itechSnowLayer" aria-hidden="true"></div>
+<div id="itechFestiveCorner" aria-hidden="true">✦</div>
+<script id="itech-festive-controller">
+(function(){
+  const now=new Date();
+  const month=now.getMonth();
+  const day=now.getDate();
+  let season='';
+  if(month===11 && day>=1 && day<=25) season='christmas';
+  else if((month===11 && day>=26) || (month===0 && day<=1)) season='newyear';
+  if(!season) return;
+  document.body.classList.add('itech-'+season);
+  const hero=document.querySelector('.hero-content');
+  if(hero){
+    const greeting=document.createElement('div');
+    greeting.id='itechFestiveGreeting';
+    greeting.innerHTML=season==='christmas' ? '<span>🎄</span> MERRY CHRISTMAS <span class="festive-spark">✦</span> SEASON’S GREETINGS' : '<span>✨</span> HAPPY NEW YEAR 2027 <span class="festive-spark">✦</span>';
+    hero.insertBefore(greeting,hero.firstChild);
+  }
+  const banner=document.createElement('section');
+  banner.id='itechFestiveBanner';
+  banner.setAttribute('aria-label','Festive greeting');
+  banner.innerHTML=season==='christmas' ? '<h2>🎄 Merry Christmas 🎄</h2><p>Wishing you joy, peace and happiness from iTech IT Solutions.</p>' : '<h2>✨ HAPPY NEW YEAR 2027 ✨</h2><p>Thank you for being part of the iTech journey. Wishing you a wonderful year ahead!</p>';
+  const quick=document.querySelector('.quick-enquiry');
+  const quickSection=quick ? quick.closest('section') : null;
+  if(quickSection) quickSection.parentNode.insertBefore(banner,quickSection);
+  if(season==='christmas'){
+    const layer=document.getElementById('itechSnowLayer');
+    if(layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const symbols=['❄','❅','❆'];
+      for(let i=0;i<32;i++){
+        const flake=document.createElement('span');
+        flake.className='itech-snowflake';
+        flake.textContent=symbols[i%symbols.length];
+        flake.style.left=(Math.random()*100)+'%';
+        flake.style.fontSize=(9+Math.random()*13)+'px';
+        flake.style.animationDuration=(9+Math.random()*13)+'s';
+        flake.style.animationDelay=(-Math.random()*18)+'s';
+        flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
+        layer.appendChild(flake);
+      }
+    }
+  }
+})();
+</script>
+
 </body>
 </html>

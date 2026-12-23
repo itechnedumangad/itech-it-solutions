@@ -1244,105 +1244,31 @@ body.itech-christmas #itechFestiveCorner{color:#c62828}
 </script>
 
 
-<!-- iTech premium Christmas + New Year page decorations: no character/cart animation; existing logo and hero service models remain unchanged -->
-<style id="itech-premium-festive-decor">
-/* A slim decorative garland adds a seasonal finish without changing navigation or branding */
-#itechFestiveGarland{display:none;position:relative;z-index:12;height:17px;margin:0;padding:0 5%;pointer-events:none;overflow:hidden}
-#itechFestiveGarland:before{content:"";position:absolute;left:0;right:0;top:-17px;height:30px;border-bottom:2px solid rgba(20,83,45,.45);border-radius:0 0 50% 50%}
-#itechFestiveGarland .bulbs{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end}
-#itechFestiveGarland i{display:block;width:7px;height:10px;border-radius:50% 50% 45% 45%;background:#d62828;box-shadow:0 0 10px currentColor;animation:itechBulbGlow 1.8s ease-in-out infinite alternate}
-#itechFestiveGarland i:nth-child(3n){background:#f5c451;animation-delay:.4s}
-#itechFestiveGarland i:nth-child(2n){background:#16834a;animation-delay:.8s}
-body.itech-christmas #itechFestiveGarland{display:block;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(21,128,61,.06),rgba(255,255,255,0))}
-body.itech-newyear #itechFestiveGarland{display:block;height:5px;background:linear-gradient(90deg,transparent,#d7a83b,#fff1bd,#d7a83b,transparent)}
-
-/* Seasonal accents across the full page, keeping the existing site structure intact */
-body.itech-christmas .site-header{box-shadow:0 5px 22px rgba(19,91,48,.09);border-bottom:1px solid rgba(22,120,65,.12)}
-body.itech-christmas .home-section:nth-of-type(even){background:linear-gradient(115deg,rgba(20,128,73,.035),rgba(255,255,255,0),rgba(190,35,45,.025))}
-body.itech-christmas .service-card{border-color:rgba(22,128,73,.18)}
-body.itech-christmas .service-card::before{background:linear-gradient(90deg,#16834a,#d62828,#e7b84b)}
-body.itech-newyear .site-header{box-shadow:0 5px 24px rgba(181,132,34,.12);border-bottom:1px solid rgba(214,168,59,.28)}
-body.itech-newyear .service-card{border-color:rgba(214,168,59,.25)}
-body.itech-newyear .service-card::before{background:linear-gradient(90deg,#d7a83b,#fff0b5,#d7a83b)}
-
-/* Hero-side Christmas trees are decorative background elements only */
-body.itech-christmas .premium-hero:after{content:"🎄";position:absolute;left:clamp(8px,2.2vw,34px);bottom:12px;font-size:clamp(38px,5vw,66px);opacity:.82;filter:drop-shadow(0 8px 9px rgba(11,33,66,.14));pointer-events:none;animation:itechTreeGlow 3s ease-in-out infinite alternate}
-body.itech-christmas .premium-hero:before{box-shadow:0 0 70px rgba(22,128,73,.08)}
-body.itech-newyear .premium-hero:after{content:"✦";position:absolute;left:4%;bottom:12%;font-size:32px;color:#d8a93d;text-shadow:0 0 18px rgba(255,211,105,.9);pointer-events:none;animation:itechGoldSpark 2.2s ease-in-out infinite alternate}
-
-/* Premium festive greeting banner */
-#itechFestiveBanner{min-height:145px;display:none;position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 32px));margin:4px auto 28px;padding:30px 90px;text-align:center;border-radius:24px;color:#fff;box-shadow:0 18px 48px rgba(11,33,66,.19);border:1px solid rgba(255,255,255,.32)}
-body.itech-christmas #itechFestiveBanner{display:block;background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.18),transparent 45%),linear-gradient(115deg,#092c25,#14613b 48%,#8e1d2c)}
-body.itech-newyear #itechFestiveBanner{display:block;background:radial-gradient(circle at 50% 0%,rgba(255,218,125,.28),transparent 48%),linear-gradient(115deg,#071a38,#173d78 52%,#34245d)}
-#itechFestiveBanner:before,#itechFestiveBanner:after{content:"";position:absolute;top:50%;width:120px;height:120px;transform:translateY(-50%);border-radius:50%;pointer-events:none;opacity:.8}
-body.itech-christmas #itechFestiveBanner:before{content:"🎄";left:18px;display:grid;place-items:center;font-size:76px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%)}
-body.itech-christmas #itechFestiveBanner:after{content:"🎁";right:18px;display:grid;place-items:center;font-size:66px;background:radial-gradient(circle,rgba(255,255,255,.12),transparent 70%)}
-body.itech-newyear #itechFestiveBanner:before{left:15px;background:radial-gradient(circle,transparent 20%,rgba(255,207,99,.95) 21%,transparent 23%,transparent 34%,rgba(255,207,99,.75) 35%,transparent 37%,transparent 49%,rgba(255,207,99,.6) 50%,transparent 52%);animation:itechFirework 3.2s ease-out infinite}
-body.itech-newyear #itechFestiveBanner:after{right:15px;background:radial-gradient(circle,transparent 20%,rgba(255,255,255,.95) 21%,transparent 23%,transparent 34%,rgba(255,214,120,.8) 35%,transparent 37%,transparent 49%,rgba(255,214,120,.6) 50%,transparent 52%);animation:itechFirework 3.2s ease-out infinite 1.2s}
-#itechFestiveBanner h2{position:relative;margin:0 0 8px;color:#fff;font-size:clamp(25px,4vw,42px);letter-spacing:.045em;text-shadow:0 4px 18px rgba(0,0,0,.22)}
-#itechFestiveBanner p{position:relative;margin:0;color:rgba(255,255,255,.92);font-size:clamp(13px,1.6vw,17px)}
-#itechFestiveBanner .festive-mini-line{display:block;margin-top:12px;color:#ffe7a3;font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-
-/* New Year sparkle dots distributed gently through the page */
-#itechFestiveParticles{display:none;position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-body.itech-newyear #itechFestiveParticles{display:block}
-.itech-gold-particle{position:absolute;color:#f5cb69;text-shadow:0 0 12px rgba(255,207,99,.9);animation:itechParticle 5s ease-in-out infinite;opacity:0}
-@keyframes itechBulbGlow{from{filter:brightness(.75);transform:translateY(0)}to{filter:brightness(1.5);transform:translateY(2px)}}
-@keyframes itechTreeGlow{from{transform:translateY(0) rotate(-2deg);filter:drop-shadow(0 5px 7px rgba(11,33,66,.12))}to{transform:translateY(-5px) rotate(2deg);filter:drop-shadow(0 7px 12px rgba(22,128,73,.28))}}
-@keyframes itechGoldSpark{from{opacity:.35;transform:scale(.75) rotate(0)}to{opacity:1;transform:scale(1.2) rotate(35deg)}}
-@keyframes itechFirework{0%{opacity:.2;transform:translateY(-50%) scale(.45)}55%{opacity:.95;transform:translateY(-50%) scale(1)}100%{opacity:.2;transform:translateY(-50%) scale(.72)}}
-@keyframes itechParticle{0%,100%{opacity:0;transform:translateY(12px) scale(.6) rotate(0)}35%,65%{opacity:.8;transform:translateY(-8px) scale(1) rotate(45deg)}}
-@media(max-width:767px){#itechFestiveBanner{width:calc(100% - 20px);padding:25px 55px;min-height:125px;margin-bottom:20px}body.itech-christmas #itechFestiveBanner:before,body.itech-christmas #itechFestiveBanner:after{font-size:38px;width:52px;height:65px}body.itech-christmas #itechFestiveBanner:before{left:3px}body.itech-christmas #itechFestiveBanner:after{right:3px}body.itech-newyear #itechFestiveBanner:before,body.itech-newyear #itechFestiveBanner:after{width:65px;height:65px}body.itech-christmas .premium-hero:after{font-size:34px;bottom:4px;left:4px}}
-@media(prefers-reduced-motion:reduce){#itechFestiveGarland i,#itechFestiveBanner:before,#itechFestiveBanner:after,.itech-gold-particle,body.itech-christmas .premium-hero:after,body.itech-newyear .premium-hero:after{animation:none!important}}
+<!-- iTech Santa Claus greeting animation: additive overlay; original logo and site models remain untouched -->
+<style id="itech-santa-animation">
+#itechSantaJourney{display:none;position:fixed;left:0;bottom:14px;z-index:10001;width:100%;height:118px;overflow:hidden;pointer-events:none}
+body.itech-christmas #itechSantaJourney{display:block}
+#itechSantaMover{position:absolute;left:-170px;bottom:0;display:flex;align-items:flex-end;gap:10px;white-space:nowrap;animation:itechSantaWalk 19s linear infinite;will-change:transform}
+#itechSantaFigure{font-size:clamp(54px,7vw,78px);line-height:1;filter:drop-shadow(0 5px 5px rgba(11,33,66,.22));transform-origin:bottom center;animation:itechSantaBounce .42s ease-in-out infinite alternate}
+#itechSantaSleigh{font-size:clamp(35px,4vw,48px);line-height:1;filter:drop-shadow(0 4px 4px rgba(11,33,66,.16));animation:itechSleighBob .8s ease-in-out infinite alternate}
+#itechSantaMessage{position:absolute;left:50%;bottom:91px;transform:translateX(-50%);padding:9px 16px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:linear-gradient(110deg,#b91c1c,#176b38);color:#fff;font-size:clamp(12px,1.4vw,15px);font-weight:800;letter-spacing:.01em;text-align:center;box-shadow:0 8px 24px rgba(11,33,66,.2);animation:itechSantaWish 19s linear infinite;opacity:0}
+#itechSantaMessage:after{content:"";position:absolute;left:50%;bottom:-7px;width:13px;height:13px;background:#176b38;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@keyframes itechSantaWalk{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 190px))}}
+@keyframes itechSantaBounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes itechSleighBob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-5px) rotate(4deg)}}
+@keyframes itechSantaWish{0%,9%,83%,100%{opacity:0}14%,75%{opacity:1}}
+@media(max-width:600px){#itechSantaJourney{height:94px;bottom:8px}#itechSantaMover{bottom:0}#itechSantaMessage{bottom:75px;width:max-content;max-width:90vw;padding:8px 12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#itechSantaMover,#itechSantaFigure,#itechSantaSleigh,#itechSantaMessage{animation:none!important}#itechSantaMover{left:auto;right:12px;transform:none}#itechSantaMessage{opacity:1;left:auto;right:8px;bottom:80px;transform:none}}
 </style>
-<div id="itechFestiveGarland" aria-hidden="true"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div id="itechFestiveParticles" aria-hidden="true"></div>
-<script id="itech-premium-festive-controller">
+<div id="itechSantaJourney" aria-hidden="true">
+  <div id="itechSantaMessage">🎄 Merry Christmas! iTech IT Solutions wishes you joy & happiness! 🎁</div>
+  <div id="itechSantaMover"><span id="itechSantaFigure">🎅</span><span id="itechSantaSleigh">🛷</span></div>
+</div>
+<script id="itech-santa-controller">
 (function(){
-  const now=new Date(), month=now.getMonth(), day=now.getDate();
-  let season='';
-  if(month===11 && day>=1 && day<=25) season='christmas';
-  else if((month===11 && day>=26) || (month===0 && day<=1)) season='newyear';
-  if(!season) return;
-  document.body.classList.add('itech-'+season);
-  const garland=document.getElementById('itechFestiveGarland');
-  const header=document.querySelector('.site-header');
-  if(garland && header) header.insertAdjacentElement('afterend',garland);
-  const hero=document.querySelector('.hero-content');
-  if(hero){
-    const greeting=document.createElement('div');
-    greeting.id='itechFestiveGreeting';
-    greeting.innerHTML=season==='christmas' ? '<span>🎄</span> MERRY CHRISTMAS <span class="festive-spark">✦</span> SEASON’S GREETINGS' : '<span>✨</span> HAPPY NEW YEAR 2027 <span class="festive-spark">✦</span>';
-    hero.insertBefore(greeting,hero.firstChild);
-  }
-  const banner=document.createElement('section');
-  banner.id='itechFestiveBanner';
-  banner.setAttribute('aria-label','Festive greeting');
-  banner.innerHTML=season==='christmas' ? '<h2>Merry Christmas</h2><p>Wishing you joy, peace and happiness from iTech IT Solutions.</p><span class="festive-mini-line">Your Trust, Our Service</span>' : '<h2>Happy New Year 2027</h2><p>Thank you for being part of the iTech journey. Wishing you a wonderful year ahead!</p><span class="festive-mini-line">New beginnings · New possibilities</span>';
-  const quick=document.querySelector('.quick-enquiry');
-  const quickSection=quick ? quick.closest('section') : null;
-  if(quickSection) quickSection.parentNode.insertBefore(banner,quickSection);
-  if(season==='christmas'){
-    const layer=document.getElementById('itechSnowLayer');
-    if(layer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      const symbols=['❄','❅','❆'];
-      for(let i=0;i<28;i++){
-        const flake=document.createElement('span'); flake.className='itech-snowflake';
-        flake.textContent=symbols[i%symbols.length]; flake.style.left=(Math.random()*100)+'%';
-        flake.style.fontSize=(9+Math.random()*13)+'px'; flake.style.animationDuration=(10+Math.random()*13)+'s';
-        flake.style.animationDelay=(-Math.random()*18)+'s'; flake.style.setProperty('--drift',(Math.random()*90-45)+'px'); layer.appendChild(flake);
-      }
-    }
-  } else {
-    const particles=document.getElementById('itechFestiveParticles');
-    if(particles && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      for(let i=0;i<18;i++){
-        const p=document.createElement('span'); p.className='itech-gold-particle'; p.textContent=['✦','✧','•'][i%3];
-        p.style.left=(4+Math.random()*92)+'%'; p.style.top=(8+Math.random()*82)+'%';
-        p.style.fontSize=(9+Math.random()*13)+'px'; p.style.animationDelay=(-Math.random()*5)+'s'; particles.appendChild(p);
-      }
-    }
-  }
+  if(!document.body.classList.contains('itech-christmas')) return;
+  const journey=document.getElementById('itechSantaJourney');
+  if(journey) journey.style.display='block';
 })();
 </script>
 
